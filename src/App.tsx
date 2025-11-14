@@ -1,5 +1,6 @@
 import './App.css';
 import C0deLogoSVG from './components/C0deLogoSVG';
+import { minidenticon } from 'minidenticons';
 
 function App() {
   const portfolios = [
@@ -20,7 +21,9 @@ function App() {
     <div className="App">
       {/* Header */}
       <header className="header">
-        <div className="header-text">OUR PORTFOLIO</div>
+        <div className="header-text">
+          <span className="highlight-letter">O</span>UR <span className="highlight-letter">P</span>ORTFOLIO
+        </div>
       </header>
 
       {/* Hero Section */}
@@ -48,21 +51,31 @@ function App() {
         </p>
 
         <div className="portfolio-grid">
-          {portfolios.map((portfolio) => (
-            <div
-              key={portfolio.id}
-              className="portfolio-card"
-              onClick={() => handleCardClick(portfolio)}
-              style={{ cursor: portfolio.url ? 'pointer' : 'default' }}
-            >
-              <div className="portfolio-tag">{portfolio.type}</div>
-              <div className="portfolio-info">
-                <div className="portfolio-avatar"></div>
-                <span className="portfolio-name">Click !!</span>
+          {portfolios.map((portfolio) => {
+            const svgURI = 'data:image/svg+xml;utf8,' + encodeURIComponent(minidenticon(portfolio.name, 50, 50));
+
+            return (
+              <div
+                key={portfolio.id}
+                className="portfolio-card"
+                onClick={() => handleCardClick(portfolio)}
+                style={{
+                  cursor: portfolio.url ? 'pointer' : 'default',
+                  backgroundImage: `url("${svgURI}")`,
+                  backgroundSize: '100% 100%',
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat'
+                }}
+              >
+                <div className="portfolio-tag">{portfolio.type}</div>
+                <div className="portfolio-info">
+                  <div className="portfolio-avatar"></div>
+                  <span className="portfolio-name">Click !!</span>
+                </div>
+                <div className="portfolio-footer">{portfolio.name}</div>
               </div>
-              <div className="portfolio-footer">{portfolio.name}</div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -85,7 +98,12 @@ function App() {
               COdeに興味のある方は<br />
               下のボタンをタップしてね
             </p>
-            <button className="cta-button">Get COde Info</button>
+            <button
+              className="cta-button"
+              onClick={() => window.open('https://c0de-web.club.nitech.ac.jp/', '_blank', 'noopener,noreferrer')}
+            >
+              Get COde Info
+            </button>
           </div>
         </div>
         <div className="cta-decoration">
