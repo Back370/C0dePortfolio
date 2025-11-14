@@ -3,12 +3,18 @@ import C0deLogoSVG from './components/C0deLogoSVG';
 
 function App() {
   const portfolios = [
-    { id: 1, name: 'COde 1', type: 'Back Portfolio' },
-    { id: 2, name: 'COde 2', type: 'Back Portfolio' },
-    { id: 3, name: 'COde 3', type: 'Back Portfolio' },
-    { id: 4, name: 'COde 4', type: 'Back Portfolio' },
-    { id: 5, name: 'COde 5', type: 'Back Portfolio' },
+    { id: 1, name: 'Asa', type: 'SerendiCode', url: 'https://www.serendicode.com/' },
+    { id: 2, name: 'Back', type: 'Back Portfolio', url: 'https://back-portfolio-phi.vercel.app/'},
+    { id: 3, name: 'hayashun', type: 'ポートフォリオ', url: 'https://global-dead-2cd.notion.site/2ab7c3a13b458084ad68d8ffeaa67abc?source=copy_link'},
+    { id: 4, name: 'h_ryo', type: 'ryohamag', url: 'https://github.com/ryohamag'},
+    { id: 5, name: 'kazu', type: 'uzak0209 - Portfolio', url: 'https://portfolio-hmkn.vercel.app/'},
   ];
+
+  const handleCardClick = (portfolio: typeof portfolios[0]) => {
+    if (portfolio.url) {
+      window.open(portfolio.url, '_blank', 'noopener,noreferrer');
+    }
+  };
 
   return (
     <div className="App">
@@ -43,13 +49,18 @@ function App() {
 
         <div className="portfolio-grid">
           {portfolios.map((portfolio) => (
-            <div key={portfolio.id} className="portfolio-card">
+            <div
+              key={portfolio.id}
+              className="portfolio-card"
+              onClick={() => handleCardClick(portfolio)}
+              style={{ cursor: portfolio.url ? 'pointer' : 'default' }}
+            >
               <div className="portfolio-tag">{portfolio.type}</div>
               <div className="portfolio-info">
                 <div className="portfolio-avatar"></div>
                 <span className="portfolio-name">Click !!</span>
               </div>
-              <div className="portfolio-footer">Back</div>
+              <div className="portfolio-footer">{portfolio.name}</div>
             </div>
           ))}
         </div>
