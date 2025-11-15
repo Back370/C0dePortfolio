@@ -47,7 +47,7 @@ function App() {
       <section className="portfolios">
         <h2 className="portfolios-title">Portfolios</h2>
         <p className="portfolios-description">
-          初めて作ったアプリケーションであったり過去に作ったアプリなどいろんなタイプのポートフォリオがあるよ!
+          初めて作ったアプリケーションであったり、過去に作ったアプリなどいろんなタイプのポートフォリオがあるよ!
         </p>
 
         <div className="portfolio-grid">
